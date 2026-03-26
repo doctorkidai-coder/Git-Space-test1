@@ -3,164 +3,206 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ultra Lotto Generator</title>
+    <title>로또 번호 생성기 & 제휴 문의</title>
     <style>
         :root {
-            --bg-color: #f4f7f6;
-            --container-bg: #ffffff;
-            --text-color: #333333;
-            --primary-color: #4a90e2;
-            --ball-shadow: rgba(0, 0, 0, 0.1);
-        }
+            --background-color-light: #f4f4f4;
+            --text-color-light: #333;
+            --button-bg-light: #007bff;
+            --button-text-light: white;
 
-        [data-theme='dark'] {
-            --bg-color: #1a1a1a;
-            --container-bg: #2d2d2d;
-            --text-color: #e0e0e0;
-            --primary-color: #64b5f6;
-            --ball-shadow: rgba(0, 0, 0, 0.5);
+            --background-color-dark: #333;
+            --text-color-dark: #f4f4f4;
+            --button-bg-dark: #6c757d;
+            --button-text-dark: white;
         }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: 'Pretendard', sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
+            font-family: Arial, sans-serif;
             margin: 0;
-            transition: all 0.3s ease;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body[data-theme="light"] {
+            background-color: var(--background-color-light);
+            color: var(--text-color-light);
+        }
+
+        body[data-theme="dark"] {
+            background-color: var(--background-color-dark);
+            color: var(--text-color-dark);
         }
 
         .container {
-            background-color: var(--container-bg);
-            padding: 2rem;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            text-align: center;
-            width: 400px;
-        }
-
-        .header-btns {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 2rem;
-        }
-
-        button {
-            cursor: pointer;
-            border: none;
+            background-color: white;
+            padding: 30px;
             border-radius: 8px;
-            padding: 8px 15px;
-            font-weight: 600;
-            transition: transform 0.2s;
-        }
-
-        button:active { transform: scale(0.95); }
-
-        .theme-toggle { background: var(--primary-color); color: white; }
-        .login-btn { background: #555; color: white; }
-        .generate-btn {
-            background: #ff9800;
-            color: white;
-            font-size: 1.2rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            margin-bottom: 20px;
             width: 100%;
-            padding: 15px;
-            margin-top: 20px;
+            max-width: 500px;
         }
 
-        .lotto-display {
+        body[data-theme="dark"] .container {
+            background-color: #444;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        h1, h2 {
+            color: inherit;
+            margin-bottom: 20px;
+        }
+
+        .lotto-numbers {
+            font-size: 2em;
+            margin-top: 20px;
+            min-height: 1.5em; /* To prevent layout shift */
             display: flex;
             justify-content: center;
             gap: 10px;
-            margin: 30px 0;
-            min-height: 50px;
+            flex-wrap: wrap;
         }
 
-        .ball {
-            width: 45px;
-            height: 45px;
+        .lotto-numbers span {
+            display: inline-block;
+            background-color: #e9ecef;
             border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            color: #333;
             font-weight: bold;
-            color: white;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
-            box-shadow: 0 4px 6px var(--ball-shadow);
-            animation: bounce 0.4s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
 
-        @keyframes bounce {
-            0% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-            100% { transform: translateY(0); }
+        body[data-theme="dark"] .lotto-numbers span {
+            background-color: #555;
+            color: #f4f4f4;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 1em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+            margin: 5px;
+        }
+
+        body[data-theme="light"] button {
+            background-color: var(--button-bg-light);
+            color: var(--button-text-light);
+        }
+
+        body[data-theme="dark"] button {
+            background-color: var(--button-bg-dark);
+            color: var(--button-text-dark);
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .button-group {
+            margin-top: 20px;
+        }
+
+        .formspree-link {
+            display: inline-block;
+            padding: 10px 20px;
+            font-size: 1em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+
+        body[data-theme="light"] .formspree-link {
+            background-color: #28a745;
+            color: white;
+        }
+
+        body[data-theme="dark"] .formspree-link {
+            background-color: #218838;
+            color: white;
+        }
+
+        .formspree-link:hover {
+            opacity: 0.9;
         }
     </style>
 </head>
-<body>
-
-<div class="container">
-    <div class="header-btns">
-        <button class="theme-toggle" onclick="toggleTheme()">테마 변경</button>
-        <button class="login-btn" onclick="alert('로그인 페이지로 이동합니다.')">로그인</button>
+<body data-theme="light">
+    <div class="container">
+        <h1>로또 번호 생성기</h1>
+        <div class="lotto-numbers" id="lottoNumbers">
+            <!-- 로또 번호가 여기에 표시됩니다 -->
+        </div>
+        <button id="generateLotto">번호 생성</button>
     </div>
 
-    <h1> 행운의 로또 번호 당첨기 </h1>
-    
-    <div class="lotto-display" id="lotto-container">
+    <div class="container">
+        <h2>테마 변경</h2>
+        <div class="button-group">
+            <button id="themeToggle">다크 모드 / 라이트 모드 전환</button>
         </div>
+    </div>
 
-    <button class="generate-btn" onclick="generateLotto()">행운의 번호 생성</button>
-</div>
+    <div class="container">
+        <h2>제휴 문의</h2>
+        <form action="https://formspree.io/f/xjgpvevn" method="POST" style="display: flex; flex-direction: column; gap: 10px;">
+            <input type="email" name="email" placeholder="보내시는 분 이메일" required 
+                style="padding: 10px; border-radius: 5px; border: 1px solid #ccc;">
+            <textarea name="message" placeholder="문의 내용을 입력하세요" required 
+                  style="padding: 10px; border-radius: 5px; border: 1px solid #ccc; min-height: 100px;"></textarea>
+        
+            <button type="submit" class="formspree-link" style="border: none; width: 100%;">제휴 문의 보내기</button>
+        </form>
+    </div>
 
-<script>
-    function toggleTheme() {
-        const body = document.documentElement;
-        const currentTheme = body.getAttribute('data-theme');
-        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        body.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
-    }
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const lottoNumbersDiv = document.getElementById('lottoNumbers');
+            const generateButton = document.getElementById('generateLotto');
+            const themeToggleButton = document.getElementById('themeToggle');
+            const body = document.body;
 
-    // 초기 테마 설정
-    if (localStorage.getItem('theme') === 'dark') {
-        document.documentElement.setAttribute('data-theme', 'dark');
-    }
-
-    function generateLotto() {
-        const container = document.getElementById('lotto-container');
-        container.innerHTML = ''; // 초기화
-
-        const numbers = [];
-        while (numbers.length < 6) {
-            const num = Math.floor(Math.random() * 45) + 1;
-            if (!numbers.includes(num)) {
-                numbers.push(num);
+            // Function to generate unique random numbers for lotto
+            function generateLottoNumbers() {
+                const numbers = new Set();
+                while (numbers.size < 6) {
+                    const randomNumber = Math.floor(Math.random() * 45) + 1;
+                    numbers.add(randomNumber);
+                }
+                const sortedNumbers = Array.from(numbers).sort((a, b) => a - b);
+                lottoNumbersDiv.innerHTML = sortedNumbers.map(num => `<span>${num}</span>`).join('');
             }
-        }
-        numbers.sort((a, b) => a - b);
 
-        numbers.forEach((num, index) => {
-            setTimeout(() => {
-                const ball = document.createElement('div');
-                ball.className = 'ball';
-                ball.innerText = num;
-                ball.style.backgroundColor = getBallColor(num);
-                container.appendChild(ball);
-            }, index * 100); // 순차 애니메이션 효과
+            // Function to toggle theme
+            function toggleTheme() {
+                if (body.getAttribute('data-theme') === 'dark') {
+                    body.setAttribute('data-theme', 'light');
+                } else {
+                    body.setAttribute('data-theme', 'dark');
+                }
+            }
+
+            // Event Listeners
+            generateButton.addEventListener('click', generateLottoNumbers);
+            themeToggleButton.addEventListener('click', toggleTheme);
+
+            // Initial generation of numbers when page loads
+            generateLottoNumbers();
         });
-    }
-
-    function getBallColor(num) {
-        if (num <= 10) return '#fbc400';
-        if (num <= 20) return '#69c8f2';
-        if (num <= 30) return '#ff7285';
-        if (num <= 40) return '#aaaaaa';
-        return '#b0d840';
-    }
-</script>
-
+    </script>
 </body>
 </html>
